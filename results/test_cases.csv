@@ -1,0 +1,65 @@
+ID,Description,Input,Expected,Actual,Result
+F01,"Round trip, RGB, sequential","256x256 RGB, 29-byte text",identical message,"recovered 29 bytes, identical=True",PASS
+F02,"Round trip, RGB, scatter","256x256 RGB, 29-byte text",identical message,"recovered 29 bytes, identical=True",PASS
+F03,"Round trip, grayscale, sequential","256x256 L, 29-byte text",identical message,"recovered 29 bytes, identical=True",PASS
+F04,"Round trip, grayscale, scatter","256x256 L, 29-byte text",identical message,"recovered 29 bytes, identical=True",PASS
+F05,Unicode message,"Cyrillic, CJK and emoji text",identical message,"recovered 33 bytes, identical=True",PASS
+F06,Binary payload,"1,000 random bytes",identical bytes,"recovered 1000 bytes, identical=True",PASS
+F07,Message exactly at capacity,24523 bytes into 256x256 RGB,identical bytes,"recovered 24523 bytes, identical=True",PASS
+F08,One-byte message,b'A',identical byte,"recovered 1 bytes, identical=True",PASS
+F09,RGBA cover keeps its alpha channel,128x128 RGBA,"alpha plane identical, message recovered",alpha unchanged and message recovered: True,PASS
+F10,Message 1 byte over capacity,24524 bytes,CapacityError,CapacityError,PASS
+F11,Empty message,b'',StegToolError,StegToolError,PASS
+F12,embed() does not modify the cover array,RGB cover,cover identical afterwards,cover array unchanged,PASS
+F13,Per-sample change is at most 1,full-capacity embedding,max difference <= 1,max |difference| = 1,PASS
+F14,Survives a lossless PNG save and reload,scatter stego in memory buffer,message recovered,message recovered after PNG save/load,PASS
+F15,Same input twice gives different stego images,same message and password,images differ (random salt/nonce),two stego images differ,PASS
+F16,Capacity formula,256x256 RGB,24523 bytes,24523 bytes,PASS
+F17,Default Argon2id cost,default KdfParams,"t=3, 64 MiB, 4 lanes","t=3, memory=2^16 KiB, lanes=4",PASS
+F18,Unicode-normalised password (NFKC),fullwidth vs ASCII letter,message recovered,NFKC-equivalent password accepted,PASS
+F19,Sequential mode keeps changes at the start,29-byte message,changes confined to first ~90 bytes of samples,last changed sample index = 652,PASS
+F20,Scatter mode spreads changes over the image,29-byte message,changes reach the last quarter,last changed sample index = 196534 of 196608,PASS
+S01,"Wrong password, sequential",password + 'x',ExtractionError,ExtractionError,PASS
+S02,"Wrong password, scatter",password + 'x',ExtractionError,ExtractionError,PASS
+S03,Password differs by one character,'unit-test-passworD',ExtractionError,ExtractionError,PASS
+S04,Extraction from a clean cover,image without message,ExtractionError,ExtractionError,PASS
+S05,Error text does not reveal whether data exists,clean cover vs wrong password,identical error text,identical message for 'no data' and 'wrong password',PASS
+S06,"Flip one message bit, sequential",1 LSB flipped in ciphertext,ExtractionError (GCM tag),ExtractionError,PASS
+S07,"Flip one message bit, scatter",1 LSB flipped in ciphertext,ExtractionError (GCM tag),ExtractionError,PASS
+S08,Flip one header bit (version byte),header bit 3,ExtractionError,ExtractionError,PASS
+S09,Flip one header bit (salt),header bit 53,ExtractionError,ExtractionError,PASS
+S10,Flip one header bit (length field),header bit 279,ExtractionError,ExtractionError,PASS
+S11,Hostile header asks for 2^30 KiB of KDF memory,crafted image,rejected before Argon2id runs,"rejected in 0 ms, no huge allocation",PASS
+S12,Hostile header claims a 4 GiB ciphertext,crafted image,ExtractionError,ExtractionError,PASS
+S13,Last 64 ciphertext bits zeroed,damaged tail,ExtractionError,ExtractionError,PASS
+S14,JPEG recompression (quality 95) of the stego image,lossy copy,ExtractionError (LSBs destroyed),ExtractionError,PASS
+S15,Resize the stego image,256 -> 250 px,ExtractionError,ExtractionError,PASS
+S16,Convert the stego image to grayscale,RGB -> L,ExtractionError,ExtractionError,PASS
+S17,Lossless re-save of the stego image,PNG -> PNG,message recovered,recovered,PASS
+S18,"Crop bottom rows, sequential (documented behaviour)",256 -> 200 rows,message still recovered,message intact (bits live in the first rows),PASS
+S19,"Crop 56 bottom rows (22%), scatter",256 -> 200 rows,ExtractionError (permutation changes),ExtractionError,PASS
+S20,Empty password on embed,'',StegToolError,StegToolError,PASS
+S21,CLI refuses to overwrite an existing output,embed -o existing.png,"exit 1, file unchanged","exit code 1, file untouched",PASS
+S22,No --password option exists (avoids shell history leak),--password secret,usage error,argparse rejects --password (exit 2),PASS
+S23,Output path equal to the input path,-i c.png -o c.png --force,exit 1 (cover protected),exit code 1,PASS
+S24,Oversized image (25 megapixels),PNG that is tiny on disk,InvalidImageError before decoding,"InvalidImageError: Image too large (5000x5000); the limit is 12,000,000 pixels.",PASS
+S25,Text file named .png,plain text,InvalidImageError,InvalidImageError,PASS
+S26,Terminal escape codes stripped from extracted text,ESC[31m and BEL,control characters replaced,'ok�[31mred�',PASS
+S27,HTML report escapes a hostile file name,<script> in name,no raw <script> in report,name HTML-escaped,PASS
+S28,CSV report neutralises formula injection,file name starts with '=',cell starts with an apostrophe,leading '=' neutralised,PASS
+D01,Clean natural photo is not flagged,coffee crop 256x256 RGB,verdict clean,clean,PASS
+D02,Sequential embedding at ~50% is flagged,12 KiB message,suspicious,suspicious (RS),PASS
+D03,Scatter embedding at ~50% is flagged,12 KiB message,suspicious,suspicious (RS),PASS
+D04,Full-capacity embedding is flagged,"24,523-byte message",suspicious,flagged,PASS
+D05,Scatter embedding at ~20% is flagged by RS,4.9 KB message,RS flag,RS estimate 0.214,PASS
+D06,RS length estimate is close to the true rate,true rate 0.30,|error| < 0.10,estimate 0.310 vs true 0.30,PASS
+D07,Chi-square p is small for a clean photo (global),coffee crop,p < 0.05,p=2.31e-156,PASS
+D08,Tiny image is reported as insufficient data,32x32 RGB,insufficient data,insufficient data,PASS
+D09,LSB data in the alpha plane (4-channel pattern) is flagged,"128x128 RGBA, half filled",alpha-LSB flag,alpha minority share 0.252,PASS
+D10,Constant alpha plane is not flagged,"128x128 RGBA, alpha=255",no alpha flag,no flag,PASS
+D11,detect --fail-on-detect exit codes,"one clean, one stego PNG","0 for clean, 3 for stego","exit 0 on clean, 3 on stego",PASS
+D12,JSON report is valid,detect --report r.json,"parsable, contains verdict",valid JSON with verdict,PASS
+D13,JPEG input produces a lossy-format warning,c.jpg,warning shown,JPEG is a lossy or unsupported cover format; the result is s,PASS
+D14,RS estimate is stable across two random payloads,two 50% scatter embeddings,both > 0.3,"0.50, 0.55",PASS
+P01,"Embed + extract 1 KiB in 1 MP RGB, default Argon2id","1024x1024 RGB, scatter",each < 5 s,"embed 0.32 s, extract 0.27 s (1 MP, scatter, default KDF)",PASS
+P02,Detect on 1 MP RGB,1024x1024 RGB,< 5 s,0.12 s,PASS

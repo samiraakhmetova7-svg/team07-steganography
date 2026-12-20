@@ -1,0 +1,53 @@
+rule,source,fpr
+RS analysis,astronaut,0.0
+RS analysis,brick,0.0
+RS analysis,camera,0.0
+RS analysis,cell,0.0
+RS analysis,chelsea,0.0
+RS analysis,coffee,0.0
+RS analysis,coins,0.0
+RS analysis,grass,0.4
+RS analysis,gravel,0.3
+RS analysis,hubble_deep_field,0.1
+RS analysis,immunohistochemistry,0.0
+RS analysis,retina,0.0
+RS analysis,rocket,0.0
+Chi-square (progressive p),astronaut,0.0
+Chi-square (progressive p),brick,0.0
+Chi-square (progressive p),camera,0.0
+Chi-square (progressive p),cell,0.0
+Chi-square (progressive p),chelsea,0.0
+Chi-square (progressive p),coffee,0.0
+Chi-square (progressive p),coins,0.0
+Chi-square (progressive p),grass,0.0
+Chi-square (progressive p),gravel,0.0
+Chi-square (progressive p),hubble_deep_field,0.0
+Chi-square (progressive p),immunohistochemistry,0.0
+Chi-square (progressive p),retina,0.0
+Chi-square (progressive p),rocket,0.0
+Chi-square (p-value drop),astronaut,0.2
+Chi-square (p-value drop),brick,0.0
+Chi-square (p-value drop),camera,0.0
+Chi-square (p-value drop),cell,0.0
+Chi-square (p-value drop),chelsea,0.0
+Chi-square (p-value drop),coffee,0.0
+Chi-square (p-value drop),coins,0.0
+Chi-square (p-value drop),grass,0.0
+Chi-square (p-value drop),gravel,0.0
+Chi-square (p-value drop),hubble_deep_field,0.0
+Chi-square (p-value drop),immunohistochemistry,0.7
+Chi-square (p-value drop),retina,0.0
+Chi-square (p-value drop),rocket,0.0
+RS OR chi-square p,astronaut,0.0
+RS OR chi-square p,brick,0.0
+RS OR chi-square p,camera,0.0
+RS OR chi-square p,cell,0.0
+RS OR chi-square p,chelsea,0.0
+RS OR chi-square p,coffee,0.0
+RS OR chi-square p,coins,0.0
+RS OR chi-square p,grass,0.4
+RS OR chi-square p,gravel,0.3
+RS OR chi-square p,hubble_deep_field,0.1
+RS OR chi-square p,immunohistochemistry,0.0
+RS OR chi-square p,retina,0.0
+RS OR chi-square p,rocket,0.0

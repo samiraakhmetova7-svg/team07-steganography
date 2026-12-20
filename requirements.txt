@@ -1,0 +1,5 @@
+# Runtime dependencies (tested versions in the comments)
+numpy>=1.26          # tested with 2.5.3
+Pillow>=10.0         # tested with 12.3.0
+scipy>=1.11          # tested with 1.18.1 (chi-square distribution)
+cryptography>=44.0   # tested with 50.0.1 (needs Argon2id support, added in 44.0)

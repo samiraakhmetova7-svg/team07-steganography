@@ -1,0 +1,73 @@
+rule,mode,rate,tpr,fpr
+RS analysis,scatter,0.01,0.06153846153846154,0.06153846153846154
+RS analysis,scatter,0.02,0.07307692307692308,0.06153846153846154
+RS analysis,scatter,0.05,0.1346153846153846,0.06153846153846154
+RS analysis,scatter,0.1,0.573076923076923,0.06153846153846154
+RS analysis,scatter,0.2,0.926923076923077,0.06153846153846154
+RS analysis,scatter,0.3,0.9769230769230769,0.06153846153846154
+RS analysis,scatter,0.5,1.0,0.06153846153846154
+RS analysis,scatter,0.75,1.0,0.06153846153846154
+RS analysis,scatter,1.0,0.9615384615384616,0.06153846153846154
+RS analysis,sequential,0.01,0.06538461538461539,0.06153846153846154
+RS analysis,sequential,0.02,0.08076923076923077,0.06153846153846154
+RS analysis,sequential,0.05,0.14615384615384616,0.06153846153846154
+RS analysis,sequential,0.1,0.38846153846153847,0.06153846153846154
+RS analysis,sequential,0.2,0.9115384615384615,0.06153846153846154
+RS analysis,sequential,0.3,0.9538461538461539,0.06153846153846154
+RS analysis,sequential,0.5,0.9884615384615385,0.06153846153846154
+RS analysis,sequential,0.75,1.0,0.06153846153846154
+RS analysis,sequential,1.0,0.9423076923076923,0.06153846153846154
+Chi-square (progressive p),scatter,0.01,0.0,0.0
+Chi-square (progressive p),scatter,0.02,0.0,0.0
+Chi-square (progressive p),scatter,0.05,0.0,0.0
+Chi-square (progressive p),scatter,0.1,0.0,0.0
+Chi-square (progressive p),scatter,0.2,0.0,0.0
+Chi-square (progressive p),scatter,0.3,0.0,0.0
+Chi-square (progressive p),scatter,0.5,0.0,0.0
+Chi-square (progressive p),scatter,0.75,0.0,0.0
+Chi-square (progressive p),scatter,1.0,0.0,0.0
+Chi-square (progressive p),sequential,0.01,0.0,0.0
+Chi-square (progressive p),sequential,0.02,0.0,0.0
+Chi-square (progressive p),sequential,0.05,0.0,0.0
+Chi-square (progressive p),sequential,0.1,0.0,0.0
+Chi-square (progressive p),sequential,0.2,0.0,0.0
+Chi-square (progressive p),sequential,0.3,0.0,0.0
+Chi-square (progressive p),sequential,0.5,0.0,0.0
+Chi-square (progressive p),sequential,0.75,0.0,0.0
+Chi-square (progressive p),sequential,1.0,0.0,0.0
+Chi-square (p-value drop),scatter,0.01,0.06153846153846154,0.06923076923076923
+Chi-square (p-value drop),scatter,0.02,0.07307692307692308,0.06923076923076923
+Chi-square (p-value drop),scatter,0.05,0.06538461538461539,0.06923076923076923
+Chi-square (p-value drop),scatter,0.1,0.06153846153846154,0.06923076923076923
+Chi-square (p-value drop),scatter,0.2,0.06923076923076923,0.06923076923076923
+Chi-square (p-value drop),scatter,0.3,0.057692307692307696,0.06923076923076923
+Chi-square (p-value drop),scatter,0.5,0.15,0.06923076923076923
+Chi-square (p-value drop),scatter,0.75,0.06923076923076923,0.06923076923076923
+Chi-square (p-value drop),scatter,1.0,0.0,0.06923076923076923
+Chi-square (p-value drop),sequential,0.01,0.06923076923076923,0.06923076923076923
+Chi-square (p-value drop),sequential,0.02,0.08846153846153847,0.06923076923076923
+Chi-square (p-value drop),sequential,0.05,0.11153846153846154,0.06923076923076923
+Chi-square (p-value drop),sequential,0.1,0.21923076923076923,0.06923076923076923
+Chi-square (p-value drop),sequential,0.2,0.4423076923076923,0.06923076923076923
+Chi-square (p-value drop),sequential,0.3,0.4346153846153846,0.06923076923076923
+Chi-square (p-value drop),sequential,0.5,0.5538461538461539,0.06923076923076923
+Chi-square (p-value drop),sequential,0.75,0.3269230769230769,0.06923076923076923
+Chi-square (p-value drop),sequential,1.0,0.0,0.06923076923076923
+RS OR chi-square p,scatter,0.01,0.06153846153846154,0.06153846153846154
+RS OR chi-square p,scatter,0.02,0.07307692307692308,0.06153846153846154
+RS OR chi-square p,scatter,0.05,0.1346153846153846,0.06153846153846154
+RS OR chi-square p,scatter,0.1,0.573076923076923,0.06153846153846154
+RS OR chi-square p,scatter,0.2,0.926923076923077,0.06153846153846154
+RS OR chi-square p,scatter,0.3,0.9769230769230769,0.06153846153846154
+RS OR chi-square p,scatter,0.5,1.0,0.06153846153846154
+RS OR chi-square p,scatter,0.75,1.0,0.06153846153846154
+RS OR chi-square p,scatter,1.0,0.9615384615384616,0.06153846153846154
+RS OR chi-square p,sequential,0.01,0.06538461538461539,0.06153846153846154
+RS OR chi-square p,sequential,0.02,0.08076923076923077,0.06153846153846154
+RS OR chi-square p,sequential,0.05,0.14615384615384616,0.06153846153846154
+RS OR chi-square p,sequential,0.1,0.38846153846153847,0.06153846153846154
+RS OR chi-square p,sequential,0.2,0.9115384615384615,0.06153846153846154
+RS OR chi-square p,sequential,0.3,0.9538461538461539,0.06153846153846154
+RS OR chi-square p,sequential,0.5,0.9884615384615385,0.06153846153846154
+RS OR chi-square p,sequential,0.75,1.0,0.06153846153846154
+RS OR chi-square p,sequential,1.0,0.9423076923076923,0.06153846153846154

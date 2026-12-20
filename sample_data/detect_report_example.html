@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>stegtool detection report</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;color:#222}
+table{border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #ccc;padding:4px 8px;text-align:left}
+th{background:#f0f0f0} tr.bad td{background:#fdeaea}
+</style></head><body>
+<h1>stegtool detection report</h1>
+<p>Generated 2026-12-20 15:58:29 UTC. Files analysed: 2; flagged: 1.
+Thresholds: RS estimated length &ge; 0.1; chi-square reported for information only.</p>
+<table><thead><tr><th>file</th><th>width</th><th>height</th><th>channels</th><th>n_samples</th><th>chi_best_p</th><th>chi_best_window</th><th>chi_global_p</th><th>chi_global_z</th><th>rs_p_hat</th><th>rs_est_bytes</th><th>alpha_share</th><th>verdict</th><th>chi-square p by window</th></tr></thead><tbody><tr><td>cover.png</td><td>400</td><td>400</td><td>3</td><td>480000</td><td>0.0</td><td>32768</td><td>0.0</td><td>131.34</td><td>-0.0216</td><td>0</td><td>0.0</td><td>clean</td><td><svg width="160" height="36" viewBox="0 0 160 36" role="img" aria-label="chi-square p-value by window"><rect width="160" height="36" fill="#fafafa" stroke="#ccc"/><polyline fill="none" stroke="#1a5fb4" stroke-width="1.5" points="4.0,32.0 43.2,32.0 82.5,32.0 121.7,32.0 156.0,32.0"/></svg></td></tr><tr class="bad"><td>stego_half.png</td><td>400</td><td>400</td><td>3</td><td>480000</td><td>0.9004</td><td>32768</td><td>0.0</td><td>29.02</td><td>0.5077</td><td>30460</td><td>0.0</td><td>suspicious (RS)</td><td><svg width="160" height="36" viewBox="0 0 160 36" role="img" aria-label="chi-square p-value by window"><rect width="160" height="36" fill="#fafafa" stroke="#ccc"/><polyline fill="none" stroke="#1a5fb4" stroke-width="1.5" points="4.0,6.8 43.2,31.8 82.5,32.0 121.7,32.0 156.0,32.0"/></svg></td></tr></tbody></table>
+<p>A flag means <em>possible</em> LSB embedding; statistical tests can be wrong in both
+directions (see the project report, section 5.9 for measured error rates).</p>
+</body></html>

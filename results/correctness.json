@@ -1,0 +1,17 @@
+{
+  "round_trip": {
+    "trials": 2080,
+    "ok": 2080,
+    "cover_untouched": 2080,
+    "maxdiff_le1": 2080
+  },
+  "security": {
+    "trials": 520,
+    "wrong_pw_rejected": 520,
+    "body_flip_rejected": 520,
+    "header_flip_rejected": 520,
+    "clean_cover_rejected": 520,
+    "wrong_data_accepted": 0
+  },
+  "n_covers": 260
+}

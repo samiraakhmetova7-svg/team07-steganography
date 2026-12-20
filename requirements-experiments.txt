@@ -1,0 +1,6 @@
+# Only for experiments/ and the report figures (not needed for the tool or the tests)
+-r requirements-dev.txt
+scikit-image>=0.22   # sample images (bundled in the wheel) and SSIM; needs a Python version that has wheels
+pandas>=2.0
+matplotlib>=3.8
+stegano>=0.11        # existing tool used in the comparison experiment

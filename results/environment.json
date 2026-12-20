@@ -1,0 +1,33 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_cores": 2,
+  "numpy": "2.5.3",
+  "pillow": "12.3.0",
+  "scipy": "1.18.1",
+  "cryptography": "50.0.1",
+  "pandas": "3.0.5",
+  "scikit_image": "0.26.0",
+  "stegano": "3.0.0",
+  "stegtool": "1.0.0",
+  "seed": 20261220,
+  "crops_per_source": 20,
+  "crop_size": 256,
+  "calibration_sources": [
+    "astronaut",
+    "camera",
+    "coffee",
+    "rocket",
+    "brick",
+    "retina",
+    "cell"
+  ],
+  "test_sources": [
+    "chelsea",
+    "coins",
+    "grass",
+    "gravel",
+    "immunohistochemistry",
+    "hubble_deep_field"
+  ]
+}

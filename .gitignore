@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+# secrets: never commit passwords, keys or tokens
+.env
+*.key
+password.txt
+secrets.*

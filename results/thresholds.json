@@ -1,0 +1,39 @@
+{
+  "rs_p": 0.1,
+  "in_sample_fpr": 0.046153846153846156,
+  "loso_fpr": 0.06153846153846154,
+  "loso_mean_tpr_rate_ge_0_05": 0.778846153846154,
+  "n_clean": 260,
+  "n_sources": 13,
+  "constraint": "FPR <= 5% on the training sources; evaluated leave-one-source-out",
+  "all_rules": {
+    "RS analysis": {
+      "rs_p": 0.1,
+      "chi_p": 9,
+      "step": 9,
+      "in_sample_mean_tpr": 0.7706,
+      "in_sample_fpr": 0.046153846153846156
+    },
+    "Chi-square (progressive p)": {
+      "rs_p": 9,
+      "chi_p": 1.01,
+      "step": 9,
+      "in_sample_mean_tpr": 0.0,
+      "in_sample_fpr": 0.0
+    },
+    "Chi-square (p-value drop)": {
+      "rs_p": 9,
+      "chi_p": 9,
+      "step": 0.8,
+      "in_sample_mean_tpr": 0.1714,
+      "in_sample_fpr": 0.046153846153846156
+    },
+    "RS OR chi-square p": {
+      "rs_p": 0.1,
+      "chi_p": 1.01,
+      "step": 9,
+      "in_sample_mean_tpr": 0.7706,
+      "in_sample_fpr": 0.046153846153846156
+    }
+  }
+}

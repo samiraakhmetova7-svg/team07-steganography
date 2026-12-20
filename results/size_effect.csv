@@ -1,0 +1,25 @@
+size,mode,rate,method,auc
+128,scatter,0.1,Chi-square (progressive p),0.5382908950617284
+128,scatter,0.1,RS analysis,0.7798996913580247
+128,scatter,0.5,Chi-square (progressive p),0.6903935185185185
+128,scatter,0.5,RS analysis,0.9756944444444444
+128,sequential,0.1,Chi-square (progressive p),0.5290316358024691
+128,sequential,0.1,RS analysis,0.7770061728395061
+128,sequential,0.5,Chi-square (progressive p),0.6857638888888888
+128,sequential,0.5,RS analysis,0.9616126543209876
+256,scatter,0.1,Chi-square (progressive p),0.5518904320987654
+256,scatter,0.1,RS analysis,0.8491512345679012
+256,scatter,0.5,Chi-square (progressive p),0.685570987654321
+256,scatter,0.5,RS analysis,1.0
+256,sequential,0.1,Chi-square (progressive p),0.6302083333333334
+256,sequential,0.1,RS analysis,0.8468364197530864
+256,sequential,0.5,Chi-square (progressive p),0.8560956790123457
+256,sequential,0.5,RS analysis,0.9974922839506173
+512,scatter,0.1,Chi-square (progressive p),0.5453317901234568
+512,scatter,0.1,RS analysis,0.9012345679012346
+512,scatter,0.5,Chi-square (progressive p),0.6863425925925926
+512,scatter,0.5,RS analysis,1.0
+512,sequential,0.1,Chi-square (progressive p),0.7833719135802469
+512,sequential,0.1,RS analysis,0.8848379629629629
+512,sequential,0.5,Chi-square (progressive p),0.9166666666666666
+512,sequential,0.5,RS analysis,1.0
